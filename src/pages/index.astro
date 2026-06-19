@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 1 - Flujos de Entrada Validada">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 1</h1>
+			<p class="subtitle">Flujos de Entrada Validada y Control de Buffers</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 Explicación de Pizarra</h2>
+			<p>
+				Bienvenidos al curso. La piedra angular de cualquier programa C estable es la capacidad de aislar el sistema de introducciones erróneas del usuario.
+			</p>
+			<p>
+				Cuando utilizamos <code>scanf("%d", &amp;variable);</code> para capturar un número, la consola se queda esperando a que el usuario presione la tecla <em>Enter</em>. Esa tecla <em>Enter</em> inserta un carácter oculto de salto de línea (<code>\n</code>) en el buffer de memoria del teclado. Si su código entra en un bucle por un dato inválido, en la siguiente iteración el `scanf` se saltará automáticamente porque encontrará ese `\n` atascado en el buffer, generando un bucle infinito que colapsará el examen.
+			</p>
+			<p>
+				<strong>Por lo tanto, la Ley de Hierro es:</strong> Dentro de un bloque <code>do-while</code> de validación, siempre debe purgarse el buffer inyectando <code>while(getchar() != '\n');</code> justo después del <code>scanf</code>.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ Criterio de Evaluación UCA</h2>
+			<p>
+				1. Ausencia del ampersand <code>&amp;</code> en el <code>scanf</code>: <strong>Suspenso Directo</strong> (Provoca un fallo de segmento / Segmentation Fault).<br>
+				2. Olvido del punto y coma al final de <code>do &#123;...&#125; while(...);</code>: <strong>Suspenso Directo</strong> (Fallo de compilación).<br>
+				3. Ausencia del limpiador de buffer en validaciones repetitivas: <strong>Penalización Severa</strong>.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Simulador de Escritura Libre</h1>
+			<p class="subtitle" id="exercise-prompt">Ejercicio A: Redacte el código C completo para declarar una variable entera, solicitar un valor estricto entre 1 y 5 (ambos incluidos) limpiando el buffer adecuadamente, y repitiendo la petición si el valor es erróneo.</p>
+			<div class="divider"></div>
+		</header>
+
+		<div class="simulation-workspace">
+			<textarea class="code-textarea" placeholder="// Escriba su código manuscrito aquí..."></textarea>
+		</div>
+
+		<button class="verify-btn" id="verify-btn">Verificar Código</button>
+	</section>
+
+	<!-- DRAWER MODAL -->
+	<div class="drawer-overlay" id="drawer-overlay"></div>
+	<div class="solution-drawer" id="solution-drawer">
+		<div class="drawer-content">
+			<div class="drawer-header">
+				<h2>Evaluación del Profesor</h2>
+			</div>
+			
+			<p>Compare su manuscrito con el Modelo Canónico a continuación. Evalúe rigurosamente si ha cumplido con los estándares sintácticos exigidos en la corrección de la prueba.</p>
+			
+			<div class="canonical-solution" id="solution-code">
+int opcion;
+do &#123;
+    printf("Ingrese opción [1-5]: ");
+    scanf("%d", &amp;opcion);
+    
+    /* Purga del Buffer de Entrada (Vital) */
+    while(getchar() != '\n');
+    
+&#125; while(opcion &lt; 1 || opcion &gt; 5);
+			</div>
+
+			<div class="grader-comments">
+				<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Añadió <code>&amp;opcion</code> en la lectura? Sin ello, el programa colapsa.</li>
+					<li>¿Implementó la limpieza de buffer <code>while(getchar() != '\n');</code>?</li>
+					<li>¿Cerró el bloque con <code>while(opcion &lt; 1 || opcion &gt; 5);</code>? Recuerde el punto y coma final.</li>
+				</ul>
+			</div>
+
+			<div class="drawer-actions">
+				<a href="/modulo2-funciones" class="btn-primary">Entendido, pasar al Siguiente Módulo</a>
+				<button class="btn-secondary" id="variant-btn">Necesito practicar más: Generar Ejercicio Similar</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const verifyBtn = document.getElementById('verify-btn');
+		const overlay = document.getElementById('drawer-overlay');
+		const drawer = document.getElementById('solution-drawer');
+		const variantBtn = document.getElementById('variant-btn');
+		const promptEl = document.getElementById('exercise-prompt');
+		const solutionCode = document.getElementById('solution-code');
+
+		const openDrawer = () => {
+			if(overlay) overlay.classList.add('open');
+			if(drawer) drawer.classList.add('open');
+		};
+
+		const closeDrawer = () => {
+			if(overlay) overlay.classList.remove('open');
+			if(drawer) drawer.classList.remove('open');
+		};
+
+		if(verifyBtn) verifyBtn.addEventListener('click', openDrawer);
+		if(overlay) overlay.addEventListener('click', closeDrawer);
+
+		let variantState = false;
+		if(variantBtn) {
+			variantBtn.addEventListener('click', () => {
+				closeDrawer();
+				variantState = !variantState;
+				if(promptEl && solutionCode) {
+					if(variantState) {
+						promptEl.textContent = "Ejercicio B: Construya un bloque de lectura para capturar la dimensión de una matriz cuadra (N). Debe garantizarse que N sea estrictamente mayor que 0. Aplique purga de buffer.";
+						solutionCode.textContent = `int n;
+do {
+    printf("Ingrese dimension de matriz (>0): ");
+    scanf("%d", &n);
+    
+    while(getchar() != '\\n');
+    
+} while(n <= 0);`;
+					} else {
+						promptEl.textContent = "Ejercicio A: Redacte el código C completo para declarar una variable entera, solicitar un valor estricto entre 1 y 5 (ambos incluidos) limpiando el buffer adecuadamente, y repitiendo la petición si el valor es erróneo.";
+						solutionCode.textContent = `int opcion;
+do {
+    printf("Ingrese opción [1-5]: ");
+    scanf("%d", &opcion);
+    
+    while(getchar() != '\\n');
+    
+} while(opcion < 1 || opcion > 5);`;
+					}
+				}
+				const textarea = document.querySelector('.code-textarea') as HTMLTextAreaElement;
+				if(textarea) textarea.value = ""; // Limpiar para el nuevo intento
+			});
+		}
+	});
+</script>

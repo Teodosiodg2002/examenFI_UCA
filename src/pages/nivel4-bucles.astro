@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 4 - Lección 4.1: El Rastro del Bucle y Tablas de Traza">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 4: Lección 4.1</h1>
+			<p class="subtitle">El Rastro del Bucle y Tablas de Traza</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 La Explicación de Pizarra</h2>
+			<p>
+				Un error trágico en programación es perder la cuenta mental de por dónde va un bucle. En papel, los tribunales académicos les exigirán construir una "Tabla de Traza". Se dibuja una columna por cada variable de interés (por ejemplo, su contador <code>i</code> y el acumulador <code>sum</code>) y una fila por cada iteración del bucle, documentando cómo cambian sus valores antes de evaluar la siguiente condición.
+			</p>
+			<p>
+				Las misiones prácticas 04 y 05 exigen dominar los bucles condicionados por <strong>Centinelas</strong>. Un centinela es un valor especial (usualmente <code>-1</code>) que se inyecta en el flujo de entrada de datos para notificar al bucle que debe abortar su ejecución.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ El Rincón del Corrector</h2>
+			<p>
+				Un bucle iterativo que carece de una mutación en su variable de control se convertirá en un "Bucle Infinito". En un examen de papel, escribir un bucle infinito demuestra que usted desconoce el flujo temporal del procesador. El corrector dejará de leer el código y le otorgará un cero en la pregunta. Siempre, sin excepción, altere el estado de la condición de validación dentro del bloque (ya sea leyendo un nuevo dato con <code>scanf</code> o mediante el incremento del contador).
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>El Desafío Guiado</h1>
+			<p class="subtitle">Construcción de Sintaxis Manuscrita</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="challenge-4">
+			<p class="quiz-instruction">Demuestre su control de bucles completando la variable de contador para evitar la penalización por bucle infinito, sabiendo que matemáticamente puede emplear diferentes notaciones equivalentes en C.</p>
+			
+			<div class="quiz-code-block">
+int lecturas_totales = 0;<br>
+int sensor;<br>
+<br>
+printf("Ingrese nivel de toxicidad (-1 para apagar): ");<br>
+scanf("%d", &amp;sensor);<br>
+<br>
+while (sensor != -1) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;printf("Registrando dato en el servidor...\\n");<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Inserte codigo para incrementar el contador en una unidad */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input1" class="code-input" style="width: 250px;" placeholder="incremento de contador"><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;printf("Siguiente lectura: ");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scanf("%d", &amp;sensor);<br>
+&#125;
+			</div>
+
+			<button class="verify-btn" id="verify-btn-4">Procesar Traza de Bucle</button>
+
+			<div id="quiz-feedback-4" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-4">
+				<a href="/nivel5-matrices" class="action-link">Bucle Estabilizado. Avanzar a la Lección Final 5.1 ➔</a>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-4');
+		const feedback = document.getElementById('quiz-feedback-4');
+		const nextLink = document.getElementById('next-level-link-4');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				let ans = (document.getElementById('input1') as HTMLInputElement).value.toLowerCase().replace(/\s+/g, '');
+				if(!ans.endsWith(';')) ans += ';';
+
+				// Smart regex validation
+				// We accept: lecturas_totales++, ++lecturas_totales, lecturas_totales=lecturas_totales+1, lecturas_totales+=1
+				const validPatterns = [
+					/^lecturas_totales\+\+;?$/,
+					/^\+\+lecturas_totales;?$/,
+					/^lecturas_totales=lecturas_totales\+1;?$/,
+					/^lecturas_totales\+=1;?$/,
+					/^lecturas_totales=1\+lecturas_totales;?$/
+				];
+
+				let isCorrect = validPatterns.some(regex => regex.test(ans));
+
+				if (isCorrect) {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✓ Evaluación Superada:</strong> Excelente control de variables. El sistema de expresiones regulares aprueba su notación como sintácticamente válida para el trazado del procesador.";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✗ Suspenso por Inactividad:</strong> No ha incrementado la variable correctamente. C ofrece múltiples variantes: <code>lecturas_totales++;</code>, <code>lecturas_totales += 1;</code> o <code>lecturas_totales = lecturas_totales + 1;</code>.";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

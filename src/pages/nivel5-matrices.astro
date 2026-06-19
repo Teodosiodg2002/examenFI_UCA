@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 5 - Lección 5.1: Mapeo de Tableros y Recorridos Inversos">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 5: Lección 5.1</h1>
+			<p class="subtitle">Mapeo de Tableros y Recorridos Inversos</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 La Explicación de Pizarra</h2>
+			<p>
+				Las estructuras bidimensionales culminan el programa del examen de la UCA, habitualmente disfrazadas bajo la temática de un videojuego (como "Defensa Terrestre" o "Conducción Temeraria"). Un tablero no es más que una cuadrícula en papel donde las coordenadas se mapean en <code>tablero[FILAS][COLUMNAS]</code>.
+			</p>
+			<p>
+				El algoritmo maestro aquí es el desplazamiento vertical continuo. Si los marcianos o los coches deben "bajar" una casilla hacia el jugador, usted debe copiar cada fila en la fila inmediatamente inferior. Sin embargo, si usted avanza de arriba hacia abajo (desde la fila 0 hacia la última), la fila 0 borrará lo que haya en la 1; en el siguiente paso, la fila 1 (que ahora tiene el contenido de la 0) sobreescribirá la fila 2. El tablero entero se llenará con clones de la fila original 0.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ El Rincón del Corrector</h2>
+			<p>
+				Para ejecutar un <strong>Desplazamiento Matricial Seguro</strong>, la lógica de programación les exige iterar <em>al revés</em> (Recorrido Inverso o Bottom-Up). Usted debe comenzar desde la penúltima fila (que matemáticamente es el índice <code>FILAS - 2</code>, ya que la última es <code>FILAS - 1</code>) y decrementar el contador hasta llegar a la fila <code>0</code>. Escribir un bucle <code>for</code> incremental estándar en esta prueba particular supone el colapso de la memoria virtual y un suspenso directo.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>El Desafío Guiado</h1>
+			<p class="subtitle">Construcción de Sintaxis Manuscrita</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="challenge-5">
+			<p class="quiz-instruction">Es su turno para el Gran Desafío. Redacte la estructura del bucle decremental obligatorio que asegure que el escenario descienda por el eje Y sin causar desbordamiento.</p>
+			
+			<div class="quiz-code-block">
+#define F 20<br>
+#define C 10<br>
+<br>
+void desplazarEntidadesDescendente(int tablero[F][C]) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int i, j;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Inserte el bucle for estricto para el recorrido inverso de filas */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Utilice la variable 'i' desde la penultima fila bajando hasta 0. */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input1" class="code-input" style="width: 380px;" placeholder="bucle de iteracion inversa..."><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (j = 0; j &lt; C; j++) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* Heredar el objeto superior */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tablero[i+1][j] = tablero[i][j];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#125;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&#125;<br>
+&#125;
+			</div>
+
+			<button class="verify-btn" id="verify-btn-5">Validar Ecuación Estructural de Matriz</button>
+
+			<div id="quiz-feedback-5" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-5">
+				<span class="action-link" style="background-color: #10b981; pointer-events: none; border: 1px solid #059669;">🎓 Certificación Total Alcanzada. Listo para el Examen UCA.</span>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-5');
+		const feedback = document.getElementById('quiz-feedback-5');
+		const nextLink = document.getElementById('next-level-link-5');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				let ans = (document.getElementById('input1') as HTMLInputElement).value.toLowerCase().replace(/\s+/g, '');
+				
+				// Smart regex validation
+				// Accept permutations of loop boundaries: 
+				// for(i=F-2;i>=0;i--){ , for(i=F-2;i>-1;i--) , for(i=18;i>=0;i--)
+				// Optional opening brace removal
+				if(ans.endsWith('{')) {
+					ans = ans.slice(0, -1);
+				}
+
+				const validPatterns = [
+					/for\(i=f-2;i>=0;i--\)/,
+					/for\(i=f-2;i>-1;i--\)/,
+					/for\(i=f-2;i>=0;i=i-1\)/,
+					/for\(i=18;i>=0;i--\)/,
+					/for\(i=18;i>-1;i--\)/
+				];
+
+				let isCorrect = validPatterns.some(regex => regex.test(ans));
+
+				if (isCorrect) {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✓ Ingeniería Absoluta:</strong> El bucle inverso está perfectamente construido. El desplazamiento matricial garantiza que el tablero actualizará las coordenadas sin colisiones de memoria en C. ¡Enhorabuena!";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✗ Catástrofe de Memoria:</strong> El bucle es estructuralmente débil. Para recorrer inversamente las 20 filas sin desbordar el array al sumarle [i+1], debe iterar matemáticamente así: <code>for(i=F-2; i>=0; i--)</code>";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

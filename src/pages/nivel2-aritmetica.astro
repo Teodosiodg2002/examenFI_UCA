@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 2 - Lección 2.1: El Problema de las Fórmulas y los Radianes">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 2: Lección 2.1</h1>
+			<p class="subtitle">El Problema de las Fórmulas y los Radianes</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 La Explicación de Pizarra</h2>
+			<p>
+				De acuerdo con los ejercicios de la Práctica 2.2, a menudo se les solicitará aplicar trigonometría pura sobre un papel (por ejemplo, para calcular distancias o áreas mediante la ley de los senos o cosenos). Las funciones estándar provistas por la cabecera <code>&lt;math.h&gt;</code> operan matemáticamente <strong>exclusivamente en radianes</strong>.
+			</p>
+			<p>
+				Un radian es la medida de un ángulo central de una circunferencia cuya longitud de arco es igual a su radio. Los usuarios, sin embargo, ingresan datos en grados sexagesimales (como "90" o "180"). Por tanto, es su responsabilidad como ingenieros interceptar ese dato e inyectarle la fórmula de conversión antes de entregarlo a la función de la biblioteca.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ El Rincón del Corrector</h2>
+			<p>
+				Uno de los suspensos más dolorosos ocurre cuando el alumno conoce la directiva correcta (<code>#include &lt;math.h&gt;</code>), pero en el momento crítico redacta:
+			</p>
+			<pre class="inline-code"><code>area = 0.5 * base * altura * sin(grados);</code></pre>
+			<p>
+				El compilador no detectará error sintáctico alguno, pues <code>sin()</code> recibe un <code>double</code> y usted le pasa un <code>double</code>. Sin embargo, lógicamente, calculará el seno de 90 radianes (equivalente a varios miles de grados), arrojando un resultado catastróficamente erróneo. Esta falta de rigor analítico anula la puntuación del ejercicio.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>El Desafío Guiado</h1>
+			<p class="subtitle">Construcción de Sintaxis Manuscrita</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="challenge-2">
+			<p class="quiz-instruction">Redacte la sentencia C estricta de asignación para transformar el valor contenido en la variable <code>grados</code> y depositarlo en la variable <code>radianes</code>. Use la constante <code>M_PI</code>.</p>
+			
+			<div class="quiz-code-block">
+#include &lt;stdio.h&gt;<br>
+#include &lt;math.h&gt;<br>
+<br>
+int main(void) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;double grados = 90.0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;double radianes;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Inserte la sentencia de conversion angular. Termine con punto y coma. */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input1" class="code-input" style="width: 350px;" placeholder="asignacion de radianes..."><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;double result = sin(radianes);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;printf("El seno es %f\\n", result);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br>
+&#125;
+			</div>
+
+			<button class="verify-btn" id="verify-btn-2">Evaluar Sintaxis Académica</button>
+
+			<div id="quiz-feedback-2" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-2">
+				<a href="/nivel3-menu" class="action-link">Conversión Aprobada. Avanzar a la Lección 3.1 ➔</a>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-2');
+		const feedback = document.getElementById('quiz-feedback-2');
+		const nextLink = document.getElementById('next-level-link-2');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				let ans = (document.getElementById('input1') as HTMLInputElement).value.toLowerCase().replace(/\s+/g, '');
+				
+				// Smart regex validation for mathematical translation
+				// We accept variations: radianes=grados*(m_pi/180.0); radianes=(grados*m_pi)/180; etc.
+				// m_pi because we lowercased everything
+				
+				const validPatterns = [
+					/radianes=grados\*(m_pi\/180(\.0*)?);?/,
+					/radianes=\(grados\*m_pi\)\/180(\.0*)?;?/,
+					/radianes=\(m_pi\/180(\.0*)?\)\*grados;?/,
+					/radianes=\(grados\/180(\.0*)?\)\*m_pi;?/
+				];
+
+				let isCorrect = validPatterns.some(regex => regex.test(ans));
+
+				if (isCorrect) {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✓ Evaluación Superada:</strong> Fórmula validada por el intérprete matemático. El ángulo ahora es seguro para ser inyectado en las funciones de la librería &lt;math.h&gt;.";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✗ Suspenso Geométrico:</strong> La fórmula es inexacta. Para convertir a radianes, usted debe multiplicar la variable grados por (M_PI / 180.0) y asignar el resultado a la variable radianes. Ejemplo: <code>radianes = grados * (M_PI / 180.0);</code>";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

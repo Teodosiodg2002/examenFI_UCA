@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 4 - Bucles con Centinela">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 4</h1>
+			<p class="subtitle">Bucles con Centinela y Tablas de Traza</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 Explicación de Pizarra</h2>
+			<p>
+				De acuerdo a los registros históricos del examen ("Marcianitos", "Viajante"), frecuentemente se exige iterar la ejecución del código sin conocer de antemano cuántas veces se repetirá. La estrategia central es inyectar un "Centinela": un valor de parada específico (habitualmente <code>-1</code>) que dictamina la destrucción del bucle al ser leído.
+			</p>
+			<p>
+				La implementación canónica requiere de tres pasos fundamentales:
+				1. La lectura inicial (cebado) antes de evaluar la condición.
+				2. La apertura de la condición de paso (ej: iterar <code>while (dato != -1)</code>).
+				3. La ejecución matemática y la lectura de la siguiente iteración antes de cerrar la llave del bucle.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ Criterio de Evaluación UCA</h2>
+			<p>
+				Cuidado con la tabla de traza (seguimiento manuscrito de variables). Si olvida solicitar el siguiente número dentro del ciclo (el paso 3 mencionado arriba), la variable jamás mutará, originando un Bucle Infinito. Esta omisión, repito, invalida el flujo de ejecución completo en el examen.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Simulador de Escritura Libre</h1>
+			<p class="subtitle" id="exercise-prompt">Ejercicio A: Construya un bucle while que lea enteros de la consola de forma ininterrumpida hasta que el usuario ingrese el valor centinela -1. Incremente un contador de "lecturas_validas" dentro del bloque.</p>
+			<div class="divider"></div>
+		</header>
+
+		<div class="simulation-workspace">
+			<textarea class="code-textarea" placeholder="// Manuscrito de iteración indefinida..."></textarea>
+		</div>
+
+		<button class="verify-btn" id="verify-btn">Verificar Código</button>
+	</section>
+
+	<!-- DRAWER MODAL -->
+	<div class="drawer-overlay" id="drawer-overlay"></div>
+	<div class="solution-drawer" id="solution-drawer">
+		<div class="drawer-content">
+			<div class="drawer-header">
+				<h2>Evaluación del Profesor</h2>
+			</div>
+			
+			<p>Examine la anatomía del ciclo de lectura. Observe cómo se solicita la variable inmediatamente antes de la evaluación condicional.</p>
+			
+			<div class="canonical-solution" id="solution-code">
+int lecturas_validas = 0;
+int valor;
+
+printf("Ingrese dato (-1 para terminar): ");
+scanf("%d", &amp;valor);
+
+while (valor != -1) &#123;
+    /* Acumulación de operaciones exitosas */
+    lecturas_validas++;
+    
+    /* Cebado iterativo - ¡Crítico! */
+    printf("Ingrese siguiente dato: ");
+    scanf("%d", &amp;valor);
+&#125;
+			</div>
+
+			<div class="grader-comments" id="grader-comments">
+				<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Construyó la condición estricta <code>while (valor != -1)</code>?</li>
+					<li>¿Aseguró incrementar la variable de control (ej. <code>lecturas_validas++</code>)?</li>
+					<li>¿Implementó la relectura de datos al final del bucle para prevenir iteraciones infinitas?</li>
+				</ul>
+			</div>
+
+			<div class="drawer-actions">
+				<a href="/modulo5-matrices" class="btn-primary">Entendido, pasar al Siguiente Módulo</a>
+				<button class="btn-secondary" id="variant-btn">Necesito practicar más: Generar Ejercicio Similar</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const verifyBtn = document.getElementById('verify-btn');
+		const overlay = document.getElementById('drawer-overlay');
+		const drawer = document.getElementById('solution-drawer');
+		const variantBtn = document.getElementById('variant-btn');
+		const promptEl = document.getElementById('exercise-prompt');
+		const solutionCode = document.getElementById('solution-code');
+		const graderComments = document.getElementById('grader-comments');
+
+		const openDrawer = () => {
+			if(overlay) overlay.classList.add('open');
+			if(drawer) drawer.classList.add('open');
+		};
+
+		const closeDrawer = () => {
+			if(overlay) overlay.classList.remove('open');
+			if(drawer) drawer.classList.remove('open');
+		};
+
+		if(verifyBtn) verifyBtn.addEventListener('click', openDrawer);
+		if(overlay) overlay.addEventListener('click', closeDrawer);
+
+		let variantState = false;
+		if(variantBtn) {
+			variantBtn.addEventListener('click', () => {
+				closeDrawer();
+				variantState = !variantState;
+				if(promptEl && solutionCode && graderComments) {
+					if(variantState) {
+						promptEl.textContent = "Ejercicio B: Construya la misma lectura condicional, pero esta vez utilizando un bucle do-while. El centinela de parada es el número 0. Asegúrese de colocar el delimitador sintáctico al finalizar la estructura.";
+						solutionCode.textContent = `int valor;
+int lecturas_validas = 0;
+
+do {
+    printf("Ingrese dato (0 para apagar): ");
+    scanf("%d", &valor);
+    
+    if(valor != 0) {
+        lecturas_validas++;
+    }
+    
+} while (valor != 0); /* Punto y coma crucial */`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Envolvió la acumulación dentro de un bloque <code>if(valor != 0)</code> para no contabilizar el centinela?</li>
+					<li>¿Remató la estructura condicional con <code>while(valor != 0);</code> incluyendo el punto y coma final?</li>
+				</ul>`;
+					} else {
+						promptEl.textContent = "Ejercicio A: Construya un bucle while que lea enteros de la consola de forma ininterrumpida hasta que el usuario ingrese el valor centinela -1. Incremente un contador de \"lecturas_validas\" dentro del bloque.";
+						solutionCode.textContent = `int lecturas_validas = 0;
+int valor;
+
+printf("Ingrese dato (-1 para terminar): ");
+scanf("%d", &valor);
+
+while (valor != -1) {
+    /* Acumulación de operaciones exitosas */
+    lecturas_validas++;
+    
+    /* Cebado iterativo - ¡Crítico! */
+    printf("Ingrese siguiente dato: ");
+    scanf("%d", &valor);
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Construyó la condición estricta <code>while (valor != -1)</code>?</li>
+					<li>¿Aseguró incrementar la variable de control (ej. <code>lecturas_validas++</code>)?</li>
+					<li>¿Implementó la relectura de datos al final del bucle para prevenir iteraciones infinitas?</li>
+				</ul>`;
+					}
+				}
+				const textarea = document.querySelector('.code-textarea') as HTMLTextAreaElement;
+				if(textarea) textarea.value = ""; 
+			});
+		}
+	});
+</script>

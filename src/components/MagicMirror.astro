@@ -1,0 +1,106 @@
+---
+interface Props {
+	code: string;
+	output: string;
+}
+const { code, output } = Astro.props;
+// we can use a random ID to link button and output
+const id = Math.random().toString(36).substring(7);
+---
+<div class="magic-mirror" id={`mirror-${id}`}>
+	<div class="mirror-header">
+		<span>El Espejo Mágico</span>
+		<button class="run-btn" data-mirror={id}>Ejecutar Hechizo</button>
+	</div>
+	<div class="mirror-code">
+		<pre><code>{code}</code></pre>
+	</div>
+	<div class="mirror-output hidden" id={`output-${id}`}>
+		<div class="terminal">
+			<span class="prompt">$</span> <span class="typing" data-text={output}></span>
+		</div>
+	</div>
+</div>
+
+<style>
+.magic-mirror {
+	margin: 2rem 0;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+	border: 1px solid var(--color-gold-dark);
+	break-inside: avoid;
+}
+.mirror-header {
+	background-color: var(--color-gold-dark);
+	color: var(--color-bg);
+	padding: 0.8rem 1rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: var(--font-title);
+	font-weight: bold;
+	font-size: 1.1rem;
+}
+.run-btn {
+	background-color: var(--color-bg);
+	color: var(--color-gold);
+	border: 1px solid var(--color-gold);
+	padding: 0.4rem 1.2rem;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: var(--font-title);
+	transition: all 0.3s;
+	font-weight: bold;
+}
+.run-btn:hover {
+	background-color: var(--color-gold);
+	color: var(--color-bg);
+}
+.mirror-code {
+	background-color: var(--color-code-bg);
+	padding: 1.5rem;
+	overflow-x: auto;
+}
+.mirror-code pre {
+	margin: 0;
+	color: var(--color-code-text);
+	font-family: var(--font-mono);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.mirror-output {
+	background-color: #000;
+	color: #0f0;
+	padding: 1rem;
+	font-family: var(--font-mono);
+	border-top: 1px solid #333;
+	transition: max-height 0.5s ease-out, opacity 0.5s;
+	opacity: 1;
+}
+.mirror-output.hidden {
+	display: none;
+	opacity: 0;
+}
+.terminal { display: flex; gap: 0.5rem; white-space: pre-wrap;}
+.prompt { color: #55ff55; }
+</style>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const buttons = document.querySelectorAll('.run-btn');
+		buttons.forEach(btn => {
+			btn.addEventListener('click', (e) => {
+				const target = e.currentTarget as HTMLElement;
+				const id = target.dataset.mirror;
+				const outputDiv = document.getElementById(`output-${id}`);
+				if (outputDiv) {
+					outputDiv.classList.remove('hidden');
+					const typingSpan = outputDiv.querySelector('.typing') as HTMLElement;
+					const text = typingSpan.dataset.text || '';
+					typingSpan.innerHTML = text.replace(/\\n/g, '<br>');
+				}
+			});
+		});
+	});
+</script>

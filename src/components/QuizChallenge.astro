@@ -1,0 +1,154 @@
+---
+interface Props {
+	question: string;
+	options: string[];
+	correctIndex: number;
+	nextLevelUrl: string;
+}
+const { question, options, correctIndex, nextLevelUrl } = Astro.props;
+const id = Math.random().toString(36).substring(7);
+---
+<div class="quiz-challenge" id={`quiz-${id}`}>
+	<div class="quiz-border">
+		<h3>Desafío del Guardián</h3>
+		<p class="question">{question}</p>
+		<div class="options">
+			{options.map((opt, i) => (
+				<button class="quiz-option" data-quiz={id} data-index={i} data-correct={correctIndex}>{opt}</button>
+			))}
+		</div>
+		<div class="quiz-feedback hidden" id={`feedback-${id}`}></div>
+		<a href={nextLevelUrl} class="next-level-btn hidden" id={`next-${id}`}>Pasar a la siguiente página ➔</a>
+	</div>
+</div>
+
+<style>
+.quiz-challenge {
+	margin: 3rem 0;
+	padding: 1rem;
+	background-color: var(--color-bg);
+	color: var(--color-paper);
+	border-radius: 8px;
+	text-align: center;
+	break-inside: avoid;
+	box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+.quiz-border {
+	border: 2px solid var(--color-gold);
+	padding: 2rem;
+	border-radius: 4px;
+	position: relative;
+}
+.quiz-challenge h3 {
+	color: var(--color-gold);
+	font-family: var(--font-title);
+	margin-top: 0;
+	font-size: 1.5rem;
+}
+.question {
+	font-size: 1.1rem;
+	margin-bottom: 2rem;
+	line-height: 1.6;
+}
+.options {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+.quiz-option {
+	background: transparent;
+	color: var(--color-paper);
+	border: 1px solid rgba(212, 175, 55, 0.5);
+	padding: 1rem;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: var(--font-text);
+	font-size: 1rem;
+	transition: all 0.3s;
+}
+.quiz-option:hover:not(:disabled) {
+	background: rgba(212, 175, 55, 0.1);
+	border-color: var(--color-gold);
+}
+.quiz-option.correct {
+	background: rgba(0, 255, 0, 0.2);
+	border-color: #0f0;
+}
+.quiz-option.wrong {
+	background: rgba(255, 0, 0, 0.2);
+	border-color: #f00;
+}
+.quiz-option:disabled {
+	cursor: default;
+}
+.quiz-feedback {
+	margin: 1rem 0;
+	font-weight: bold;
+	font-size: 1.1rem;
+}
+.quiz-feedback.success { color: #55ff55; }
+.quiz-feedback.error { color: #ff5555; }
+
+.next-level-btn {
+	display: inline-block;
+	background-color: var(--color-gold);
+	color: var(--color-bg);
+	padding: 0.8rem 2rem;
+	text-decoration: none;
+	font-family: var(--font-title);
+	font-weight: bold;
+	border-radius: 4px;
+	margin-top: 1rem;
+	transition: transform 0.3s, box-shadow 0.3s;
+}
+.next-level-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+.hidden { display: none !important; }
+</style>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const options = document.querySelectorAll('.quiz-option');
+		options.forEach(opt => {
+			opt.addEventListener('click', (e) => {
+				const target = e.currentTarget as HTMLElement;
+				const quizId = target.dataset.quiz;
+				const index = target.dataset.index;
+				const correctIndex = target.dataset.correct;
+				
+				const parent = document.getElementById(`quiz-${quizId}`);
+				if (!parent) return;
+				
+				const feedback = document.getElementById(`feedback-${quizId}`);
+				const nextBtn = document.getElementById(`next-${quizId}`);
+				
+				// Disable all options
+				const allOpts = parent.querySelectorAll('.quiz-option');
+				allOpts.forEach((btn: any) => btn.disabled = true);
+				
+				if (index === correctIndex) {
+					target.classList.add('correct');
+					if(feedback) {
+						feedback.textContent = '¡Hechizo correcto! Has desvelado el camino.';
+						feedback.className = 'quiz-feedback success';
+					}
+					if(nextBtn) nextBtn.classList.remove('hidden');
+				} else {
+					target.classList.add('wrong');
+					// Show correct one
+					allOpts.forEach((btn: any) => {
+						if(btn.dataset.index === correctIndex) btn.classList.add('correct');
+					});
+					if(feedback) {
+						feedback.textContent = 'Tu hechizo se ha desvanecido... Pero el camino se abre para que aprendas de tus errores.';
+						feedback.className = 'quiz-feedback error';
+					}
+					if(nextBtn) nextBtn.classList.remove('hidden');
+				}
+			});
+		});
+	});
+</script>

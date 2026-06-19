@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 5 - Algoritmia de Tableros">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 5</h1>
+			<p class="subtitle">Algoritmia de Tableros y Recorridos Inversos</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 Explicación de Pizarra</h2>
+			<p>
+				La matriz es el corazón de las Prácticas 7.1 y 7.2. Dibuje mentalmente un escenario <code>tablero[FILAS][COLUMNAS]</code>. En el examen final ("Defensa Terrestre", "Conducción", "Marcianitos"), los objetos dentro del tablero interactúan, colisionan y se desplazan vectorialmente.
+			</p>
+			<p>
+				La prueba definitiva evalúa su comprensión de la superposición de datos: <strong>El Desplazamiento Matricial Inverso</strong>. Para lograr que un tablero visual baje o caiga por gravedad, debe trasladar la Fila X a la Fila X+1. Sin embargo, si iteramos hacia adelante de manera convencional (desde la Fila 0 hacia abajo), borraremos todas las filas en cascada con el mismo dato original (efecto propagación).
+			</p>
+			<p>
+				La única vía matemática segura es iniciar la copia desde abajo (recorrido <i>bottom-up</i>). Se inicia el bucle en <code>FILAS - 2</code>, iterando decrementalmente hasta <code>0</code>.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ Criterio de Evaluación UCA</h2>
+			<p>
+				El tribunal buscará el índice inferior. Si arranca en <code>FILAS - 1</code> e intenta proyectar a <code>[i+1]</code>, causará una "Violación de Segmento" asestando un fallo crítico en ejecución. El arranque debe ser estrictamente en la penúltima fila: <code>for(int i = FILAS - 2; i >= 0; i--)</code>.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Simulador de Escritura Libre</h1>
+			<p class="subtitle" id="exercise-prompt">Ejercicio A: Redacte una función en C que acepte una matriz bidimensional (pista[F][C]). Escriba la algoritmia de iteración invertida necesaria para trasladar todos los datos un nivel hacia abajo.</p>
+			<div class="divider"></div>
+		</header>
+
+		<div class="simulation-workspace">
+			<textarea class="code-textarea" placeholder="// Manuscrito de vectorización matricial inversa..."></textarea>
+		</div>
+
+		<button class="verify-btn" id="verify-btn">Verificar Código</button>
+	</section>
+
+	<!-- DRAWER MODAL -->
+	<div class="drawer-overlay" id="drawer-overlay"></div>
+	<div class="solution-drawer" id="solution-drawer">
+		<div class="drawer-content">
+			<div class="drawer-header">
+				<h2>Evaluación del Profesor</h2>
+			</div>
+			
+			<p>Analice el diseño estructural del doble bucle matricial de traslación inversa, el componente evaluado más rigurosamente de toda la carrera.</p>
+			
+			<div class="canonical-solution" id="solution-code">
+#define FILAS 10
+#define COLUMNAS 10
+
+void aplicarGravedadDescendente(int tablero[FILAS][COLUMNAS]) &#123;
+    int i, j;
+    
+    /* 1. Bucle Primario Inverso: Descenso vectorial seguro */
+    for (i = FILAS - 2; i >= 0; i--) &#123;
+        
+        /* 2. Bucle Secundario Lineal: Escaneo de columnas */
+        for (j = 0; j &lt; COLUMNAS; j++) &#123;
+            
+            /* 3. Translación proyectada de asignación */
+            tablero[i+1][j] = tablero[i][j];
+        &#125;
+    &#125;
+&#125;
+			</div>
+
+			<div class="grader-comments" id="grader-comments">
+				<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Diseñó el límite decremental explícito en <code>FILAS - 2</code> o similar?</li>
+					<li>¿Implementó la iteración de control inverso <code>i--</code> bajando de forma condicionada a <code>i &gt;= 0</code>?</li>
+					<li>¿Es la asignación matricial direccional estricta <code>[i+1][j] = [i][j]</code>?</li>
+				</ul>
+			</div>
+
+			<div class="drawer-actions">
+				<a href="/" class="btn-primary">🎓 Cuaderno de Ingeniería Superado. Volver al Inicio</a>
+				<button class="btn-secondary" id="variant-btn">Necesito practicar más: Generar Ejercicio Similar</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const verifyBtn = document.getElementById('verify-btn');
+		const overlay = document.getElementById('drawer-overlay');
+		const drawer = document.getElementById('solution-drawer');
+		const variantBtn = document.getElementById('variant-btn');
+		const promptEl = document.getElementById('exercise-prompt');
+		const solutionCode = document.getElementById('solution-code');
+		const graderComments = document.getElementById('grader-comments');
+
+		const openDrawer = () => {
+			if(overlay) overlay.classList.add('open');
+			if(drawer) drawer.classList.add('open');
+		};
+
+		const closeDrawer = () => {
+			if(overlay) overlay.classList.remove('open');
+			if(drawer) drawer.classList.remove('open');
+		};
+
+		if(verifyBtn) verifyBtn.addEventListener('click', openDrawer);
+		if(overlay) overlay.addEventListener('click', closeDrawer);
+
+		let variantState = false;
+		if(variantBtn) {
+			variantBtn.addEventListener('click', () => {
+				closeDrawer();
+				variantState = !variantState;
+				if(promptEl && solutionCode && graderComments) {
+					if(variantState) {
+						promptEl.textContent = "Ejercicio B: Aplique un recorrido de traslación horizontal. Desplace todas las columnas de la matriz un nivel hacia la derecha, empleando el mismo fundamento lógico de prevención de borrado.";
+						solutionCode.textContent = `#define FILAS 10
+#define COLUMNAS 10
+
+void desplazarPantallaDerecha(int tablero[FILAS][COLUMNAS]) {
+    int i, j;
+    
+    for (i = 0; i < FILAS; i++) {
+        
+        /* Bucle Transversal Inverso (Horizontal) */
+        for (j = COLUMNAS - 2; j >= 0; j--) {
+            tablero[i][j+1] = tablero[i][j];
+        }
+    }
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Identificó que la reversión lógica recae ahora sobre las COLUMNAS (<code>j = COLUMNAS - 2</code>)?</li>
+					<li>¿Garantizó que el desplazamiento lateral <code>[j+1] = [j]</code> opera fluidamente sin corrupción de memoria vectorial?</li>
+				</ul>`;
+					} else {
+						promptEl.textContent = "Ejercicio A: Redacte una función en C que acepte una matriz bidimensional (pista[F][C]). Escriba la algoritmia de iteración invertida necesaria para trasladar todos los datos un nivel hacia abajo.";
+						solutionCode.textContent = `#define FILAS 10
+#define COLUMNAS 10
+
+void aplicarGravedadDescendente(int tablero[FILAS][COLUMNAS]) {
+    int i, j;
+    
+    /* 1. Bucle Primario Inverso: Descenso vectorial seguro */
+    for (i = FILAS - 2; i >= 0; i--) {
+        
+        /* 2. Bucle Secundario Lineal: Escaneo de columnas */
+        for (j = 0; j < COLUMNAS; j++) {
+            
+            /* 3. Translación proyectada de asignación */
+            tablero[i+1][j] = tablero[i][j];
+        }
+    }
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Diseñó el límite decremental explícito en <code>FILAS - 2</code> o similar?</li>
+					<li>¿Implementó la iteración de control inverso <code>i--</code> bajando de forma condicionada a <code>i >= 0</code>?</li>
+					<li>¿Es la asignación matricial direccional estricta <code>[i+1][j] = [i][j]</code>?</li>
+				</ul>`;
+					}
+				}
+				const textarea = document.querySelector('.code-textarea') as HTMLTextAreaElement;
+				if(textarea) textarea.value = ""; 
+			});
+		}
+	});
+</script>

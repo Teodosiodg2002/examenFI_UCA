@@ -1,0 +1,27 @@
+---
+interface Props {
+	title: string;
+}
+const { title } = Astro.props;
+---
+<div class="theory-block">
+	<h2>{title}</h2>
+	<div class="content">
+		<slot />
+	</div>
+</div>
+<style>
+.theory-block {
+	margin-bottom: 2rem;
+	break-inside: avoid;
+}
+.theory-block h2 {
+	color: var(--color-gold-dark);
+	border-bottom: 1px solid var(--color-gold);
+	padding-bottom: 0.5rem;
+}
+.content {
+	line-height: 1.8;
+	font-size: 1.05rem;
+}
+</style>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 3 - Control de Flujo">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 3: Menús Interactivos y Selectivas</h1>
+			<p class="subtitle">Análisis de la Práctica 3 - Switch y Validación Lógica</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>1. Seguridad de Fronteras y Rango Lógico</h2>
+			<p>
+				Las estructuras de control condicionales como el <code>if-else</code> son la primera línea de defensa para prevenir accesos indebidos o corrupción de flujo. Como se observa en la Práctica 3, verificar la pertenencia a un rango de opciones válido exige la construcción estricta de límites (por ejemplo: opción mayor o igual a 1 Y menor o igual a 4). 
+			</p>
+			<pre class="inline-code"><code>if (opcion >= 1 &amp;&amp; opcion &lt;= 4)</code></pre>
+		</article>
+
+		<article class="academic-block">
+			<h2>2. Riesgo de Colapso Analítico en Switch</h2>
+			<p>
+				La implementación de menús de control mediante <code>switch</code> agiliza la lectura del código, sin embargo, introduce una vulnerabilidad estructural en el examen en papel: el olvido del <code>break;</code>.
+			</p>
+			<p>
+				Consecuencia Crítica: La omisión de la sentencia de interrupción provoca el desplazamiento vertical de la ejecución ("cascada lógica" o <i>fall-through</i>), activando erróneamente todos los bloques subsecuentes hasta hallar el siguiente <code>break</code> o finalizar la estructura. Esta omisión suspende el ejercicio en evaluación manual.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Constructor de Sintaxis Manuscrita</h1>
+			<p class="subtitle">Sistema de Menú de Opciones Seguras (Práctica 3)</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="constructor-module-3">
+			<p class="quiz-instruction">Estructure la bifurcación lógica principal de un sistema. Inserte el controlador lógico que asegura la opción en un rango válido [1, 4] y construya la clausura correcta para el segundo comando del bloque <code>switch</code>.</p>
+			
+			<div class="quiz-code-block">
+int opcion;<br>
+printf("Seleccione [1-4]: ");<br>
+scanf("%d", &amp;opcion);<br>
+<br>
+/* Restriccion de rango de seguridad */<br>
+<input type="text" id="input1" class="code-input" data-answer="if(opcion>=1&&opcion<=4)" style="width: 250px;" placeholder="if(limites_rango_logico)"> &#123;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Despliegue estructural del menu */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input2" class="code-input" data-answer="switch(opcion)" style="width: 150px;" placeholder="directiva_menu"> &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 1:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Ejecutando Inicializacion...\\n");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input3" class="code-input" data-answer="case 2:" style="width: 100px;" placeholder="caso 2"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Descargando base de datos.\\n");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* Proteccion contra caida en cascada (fall-through) obligatoria */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input4" class="code-input" data-answer="break;" style="width: 100px;" placeholder="corte_flujo"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&#125;<br>
+&#125; else &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;printf("Violacion de Segmento. Opcion Ilegal.\\n");<br>
+&#125;
+			</div>
+
+			<button class="verify-btn" id="verify-btn-3">Evaluar Restricción Estructural</button>
+
+			<div id="quiz-feedback-3" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-3">
+				<a href="/nivel4" class="action-link">Estructura Validada. Proceder al Módulo 4 ➔</a>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<style>
+	.panel-left { background-color: var(--color-paper); color: var(--color-text-dark); padding: 3rem; overflow-y: auto; }
+	.panel-right { background-color: var(--color-slate); color: var(--color-text-light); padding: 3rem; overflow-y: auto; border-left: 2px solid var(--color-gold); }
+	.section-header h1 { font-size: 2rem; color: var(--color-gold-dark); margin-bottom: 0.5rem; }
+	.panel-right .section-header h1 { color: var(--color-gold); }
+	.subtitle { font-family: var(--font-text); font-style: italic; color: #6b7280; margin-top: 0; }
+	.panel-right .subtitle { color: #9ca3af; }
+	.divider { height: 2px; background: var(--color-gold); width: 100%; max-width: 150px; margin: 1.5rem 0; }
+	.academic-block { margin-bottom: 3rem; }
+	.academic-block h2 { font-size: 1.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.5rem; color: var(--color-text-dark); }
+	.panel-right h2 { font-size: 1.3rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 0.5rem; color: var(--color-gold); }
+	.inline-code { background-color: rgba(0,0,0,0.05); padding: 1rem; border-left: 4px solid var(--color-gold-dark); border-radius: 4px; }
+	.quiz-code-block { background-color: #0f172a; padding: 1.5rem; border: 1px solid var(--color-gold); border-radius: 4px; margin-bottom: 1.5rem; color: #e2e8f0; font-family: var(--font-mono); line-height: 2; overflow-x: auto; }
+	.code-input { background: #1e293b; border: 1px solid var(--color-gold-dark); color: #10b981; padding: 0.2rem 0.5rem; font-family: var(--font-mono); font-size: 1rem; border-radius: 3px; outline: none; text-align: left; }
+	.code-input:focus { border-color: var(--color-gold); box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+	.quiz-instruction { font-size: 1.1rem; margin-bottom: 1.5rem; }
+	.verify-btn { background-color: var(--color-gold); color: var(--color-bg-workspace); padding: 0.8rem 1.5rem; font-family: var(--font-title); font-weight: 700; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; margin-top: 1rem; }
+	.verify-btn:hover { background-color: var(--color-gold-dark); }
+	.feedback-box { margin-top: 1.5rem; padding: 1rem; border-radius: 4px; font-weight: 600; }
+	.feedback-box.success { background-color: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; color: #10b981; }
+	.feedback-box.error { background-color: rgba(220, 38, 38, 0.1); border-left: 4px solid #dc2626; color: #fca5a5; }
+	.next-level-container { margin-top: 2rem; text-align: right; }
+	.action-link { display: inline-block; background-color: var(--color-gold); color: var(--color-bg-workspace); padding: 0.75rem 1.5rem; text-decoration: none; font-family: var(--font-title); font-weight: 700; border-radius: 4px; transition: background-color 0.2s; }
+	.action-link:hover { background-color: var(--color-gold-dark); }
+	.hidden { display: none !important; }
+</style>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-3');
+		const feedback = document.getElementById('quiz-feedback-3');
+		const nextLink = document.getElementById('next-level-link-3');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				const i1 = (document.getElementById('input1') as HTMLInputElement).value.replace(/\s+/g, '');
+				const i2 = (document.getElementById('input2') as HTMLInputElement).value.replace(/\s+/g, '');
+				const i3 = (document.getElementById('input3') as HTMLInputElement).value.replace(/\s+/g, '');
+				const i4 = (document.getElementById('input4') as HTMLInputElement).value.replace(/\s+/g, '');
+
+				if (i1 === "if(opcion>=1&&opcion<=4)" && i2 === "switch(opcion)" && i3 === "case2:" && i4 === "break;") {
+					if(feedback) {
+						feedback.textContent = "¡Flujo Controlado! Rango lógico restringido exitosamente. El menú ha sido correctamente instanciado y acordonado mediante su respectivo escape.";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>Fallo de Integridad Lógica:</strong> El control if debe agrupar los límites if(opcion>=1&&opcion<=4). La estructura directriz es switch(opcion). El caso se declara case 2: y el bloqueo es obligatoriamente break;";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

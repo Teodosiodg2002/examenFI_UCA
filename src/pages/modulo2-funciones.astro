@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 2 - Conversiones Métricas y Aritmética">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 2</h1>
+			<p class="subtitle">Conversiones Métricas y Aritmética C</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 Explicación de Pizarra</h2>
+			<p>
+				Un pilar de las pruebas de ingeniería es la traducción de modelos matemáticos (Práctica 02) al lenguaje estructurado. Al utilizar las librerías estándar como <code>&lt;math.h&gt;</code>, debe comprender las limitaciones del entorno de cálculo: las funciones trigonométricas <code>sin()</code>, <code>cos()</code> y <code>tan()</code> operan intrínsecamente en <strong>radianes</strong>, no en grados sexagesimales.
+			</p>
+			<p>
+				Por consiguiente, usted no puede transferir la variable <code>grados</code> directamente a la función. Es matemáticamente imperativo definir una sentencia de conversión usando la relación <code>(M_PI / 180.0)</code> antes de efectuar la invocación trigonométrica.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ Criterio de Evaluación UCA</h2>
+			<p>
+				1. Operar <code>sin(grados)</code>: <strong>Suspenso Lógico Directo</strong>.<br>
+				2. Uso del operador <code>^</code> para exponenciación: <strong>Invalida la ecuación</strong>. C no reconoce <code>^</code> como potencia, debe utilizar <code>pow(base, exponente)</code>.<br>
+				3. Olvido de <code>#include &lt;math.h&gt;</code>: <strong>Penalización de sintaxis</strong>.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Simulador de Escritura Libre</h1>
+			<p class="subtitle" id="exercise-prompt">Ejercicio A: Declare las variables necesarias y escriba las sentencias para convertir un ángulo de 90 grados a radianes, y posteriormente calcule el seno de dicho ángulo, almacenando el resultado. Incluya la librería pertinente.</p>
+			<div class="divider"></div>
+		</header>
+
+		<div class="simulation-workspace">
+			<textarea class="code-textarea" placeholder="// Manuscrito de evaluación..."></textarea>
+		</div>
+
+		<button class="verify-btn" id="verify-btn">Verificar Código</button>
+	</section>
+
+	<!-- DRAWER MODAL -->
+	<div class="drawer-overlay" id="drawer-overlay"></div>
+	<div class="solution-drawer" id="solution-drawer">
+		<div class="drawer-content">
+			<div class="drawer-header">
+				<h2>Evaluación del Profesor</h2>
+			</div>
+			
+			<p>Analice rigurosamente el Modelo Canónico. Las ecuaciones deben transcribirse respetando la prelación de operadores en C.</p>
+			
+			<div class="canonical-solution" id="solution-code">
+#include &lt;math.h&gt;
+
+int main() &#123;
+    double grados = 90.0;
+    double radianes;
+    double resultado;
+    
+    /* 1. Conversión Trigonométrica obligatoria */
+    radianes = grados * (M_PI / 180.0);
+    
+    /* 2. Invocación segura */
+    resultado = sin(radianes);
+    
+    return 0;
+&#125;
+			</div>
+
+			<div class="grader-comments" id="grader-comments">
+				<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Añadió la directiva <code>#include &lt;math.h&gt;</code>?</li>
+					<li>¿Efectuó explícitamente el cálculo <code>grados * (M_PI / 180.0)</code>?</li>
+					<li>¿Pasó la variable transformada <code>radianes</code> a la función <code>sin()</code>?</li>
+				</ul>
+			</div>
+
+			<div class="drawer-actions">
+				<a href="/modulo3-menus" class="btn-primary">Entendido, pasar al Siguiente Módulo</a>
+				<button class="btn-secondary" id="variant-btn">Necesito practicar más: Generar Ejercicio Similar</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const verifyBtn = document.getElementById('verify-btn');
+		const overlay = document.getElementById('drawer-overlay');
+		const drawer = document.getElementById('solution-drawer');
+		const variantBtn = document.getElementById('variant-btn');
+		const promptEl = document.getElementById('exercise-prompt');
+		const solutionCode = document.getElementById('solution-code');
+		const graderComments = document.getElementById('grader-comments');
+
+		const openDrawer = () => {
+			if(overlay) overlay.classList.add('open');
+			if(drawer) drawer.classList.add('open');
+		};
+
+		const closeDrawer = () => {
+			if(overlay) overlay.classList.remove('open');
+			if(drawer) drawer.classList.remove('open');
+		};
+
+		if(verifyBtn) verifyBtn.addEventListener('click', openDrawer);
+		if(overlay) overlay.addEventListener('click', closeDrawer);
+
+		let variantState = false;
+		if(variantBtn) {
+			variantBtn.addEventListener('click', () => {
+				closeDrawer();
+				variantState = !variantState;
+				if(promptEl && solutionCode && graderComments) {
+					if(variantState) {
+						promptEl.textContent = "Ejercicio B: Redacte el código para calcular la raíz cuadrada de la suma de dos variables al cuadrado (Teorema de Pitágoras). Variables 'a' y 'b' valen 3.0 y 4.0. Almacene el resultado en 'hipotenusa'.";
+						solutionCode.textContent = `#include <math.h>
+
+int main() {
+    double a = 3.0, b = 4.0;
+    double hipotenusa;
+    
+    /* Aplicación de potencia estricta y radicación */
+    hipotenusa = sqrt( pow(a, 2) + pow(b, 2) );
+    
+    return 0;
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Utilizó <code>pow(a, 2)</code> o <code>(a * a)</code> en vez del inválido <code>a^2</code>?</li>
+					<li>¿Envolvió la suma total dentro de <code>sqrt()</code>?</li>
+				</ul>`;
+					} else {
+						promptEl.textContent = "Ejercicio A: Declare las variables necesarias y escriba las sentencias para convertir un ángulo de 90 grados a radianes, y posteriormente calcule el seno de dicho ángulo, almacenando el resultado. Incluya la librería pertinente.";
+						solutionCode.textContent = `#include <math.h>
+
+int main() {
+    double grados = 90.0;
+    double radianes;
+    double resultado;
+    
+    /* 1. Conversión Trigonométrica obligatoria */
+    radianes = grados * (M_PI / 180.0);
+    
+    /* 2. Invocación segura */
+    resultado = sin(radianes);
+    
+    return 0;
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Añadió la directiva <code>#include &lt;math.h&gt;</code>?</li>
+					<li>¿Efectuó explícitamente el cálculo <code>grados * (M_PI / 180.0)</code>?</li>
+					<li>¿Pasó la variable transformada <code>radianes</code> a la función <code>sin()</code>?</li>
+				</ul>`;
+					}
+				}
+				const textarea = document.querySelector('.code-textarea') as HTMLTextAreaElement;
+				if(textarea) textarea.value = ""; 
+			});
+		}
+	});
+</script>

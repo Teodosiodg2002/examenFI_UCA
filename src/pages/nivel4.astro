@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 4 - Control Iterativo Dinámico">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 4: Ejecución Iterativa</h1>
+			<p class="subtitle">Análisis de Prácticas 4 y 5 - Bucles y Centinelas de Parada</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>1. Mecánica de Recolección (Bucle Infinito Controlado)</h2>
+			<p>
+				De acuerdo con los ejercicios tipo examen "El Viajante" o "Marcianitos", a menudo se requiere leer una serie indefinida de comandos o coordenadas (p. ej., solicitar movimientos al usuario). La ejecución finaliza mediante un parámetro de corte denominado <strong>valor centinela</strong> (habitualmente <code>-1</code> o <code>0</code>).
+			</p>
+			<p>
+				El diseño más robusto para esta problemática en lenguaje C es el bucle <code>do-while</code> o un <code>while</code> validado en la lectura. Su ventaja radica en que fuerza la ejecución del código de captura de entrada de forma proactiva, y finaliza transparentemente al evaluar el centinela.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>2. Condición Crítica del do-while</h2>
+			<p>
+				Recordatorio anatómico crucial para el examen escrito: La condición terminal de un bloque <code>do-while</code> <strong>exige ineludiblemente</strong> el carácter de terminación de línea (punto y coma <code>;</code>). Omitir este signo al redactar la condición <code>while (token != -1);</code> desencadena la denegación de compilación del código entero.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Constructor de Sintaxis Manuscrita</h1>
+			<p class="subtitle">Desarrollo de Algoritmo de Parada por Centinela (Práctica 5)</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="constructor-module-4">
+			<p class="quiz-instruction">Modele un bloque repetitivo capaz de registrar una serie de datos de misión de forma ininterrumpida hasta que el operario ingrese el código de finalización de secuencia (-1).</p>
+			
+			<div class="quiz-code-block">
+int comando;<br>
+int total_operaciones = 0;<br>
+<br>
+/* Estructura repetitiva de validacion obligatoria */<br>
+<input type="text" id="input1" class="code-input" data-answer="do" style="width: 80px;" placeholder="bucle"> &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;printf("Ingrese codigo de movimiento (-1 abortar): ");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;scanf("%d", &amp;comando);<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (comando != -1) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Operacion ejecutada.\\n");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* Acumulador de registros validados */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input2" class="code-input" data-answer="total_operaciones++;" style="width: 220px;" placeholder="operacion matematica">;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&#125;<br>
+<br>
+/* Verificacion del estado de detencion con su terminador sintactico */<br>
+&#125; <input type="text" id="input3" class="code-input" data-answer="while(comando!=-1);" style="width: 250px;" placeholder="condicion_de_parada;">
+			</div>
+
+			<button class="verify-btn" id="verify-btn-4">Procesar Integridad Cíclica</button>
+
+			<div id="quiz-feedback-4" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-4">
+				<a href="/nivel5" class="action-link">Condicionamiento Exitoso. Proceder al Módulo Final ➔</a>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<style>
+	.panel-left { background-color: var(--color-paper); color: var(--color-text-dark); padding: 3rem; overflow-y: auto; }
+	.panel-right { background-color: var(--color-slate); color: var(--color-text-light); padding: 3rem; overflow-y: auto; border-left: 2px solid var(--color-gold); }
+	.section-header h1 { font-size: 2rem; color: var(--color-gold-dark); margin-bottom: 0.5rem; }
+	.panel-right .section-header h1 { color: var(--color-gold); }
+	.subtitle { font-family: var(--font-text); font-style: italic; color: #6b7280; margin-top: 0; }
+	.panel-right .subtitle { color: #9ca3af; }
+	.divider { height: 2px; background: var(--color-gold); width: 100%; max-width: 150px; margin: 1.5rem 0; }
+	.academic-block { margin-bottom: 3rem; }
+	.academic-block h2 { font-size: 1.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.5rem; color: var(--color-text-dark); }
+	.panel-right h2 { font-size: 1.3rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 0.5rem; color: var(--color-gold); }
+	.inline-code { background-color: rgba(0,0,0,0.05); padding: 1rem; border-left: 4px solid var(--color-gold-dark); border-radius: 4px; }
+	.quiz-code-block { background-color: #0f172a; padding: 1.5rem; border: 1px solid var(--color-gold); border-radius: 4px; margin-bottom: 1.5rem; color: #e2e8f0; font-family: var(--font-mono); line-height: 2; overflow-x: auto; }
+	.code-input { background: #1e293b; border: 1px solid var(--color-gold-dark); color: #10b981; padding: 0.2rem 0.5rem; font-family: var(--font-mono); font-size: 1rem; border-radius: 3px; outline: none; text-align: left; }
+	.code-input:focus { border-color: var(--color-gold); box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+	.quiz-instruction { font-size: 1.1rem; margin-bottom: 1.5rem; }
+	.verify-btn { background-color: var(--color-gold); color: var(--color-bg-workspace); padding: 0.8rem 1.5rem; font-family: var(--font-title); font-weight: 700; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; margin-top: 1rem; }
+	.verify-btn:hover { background-color: var(--color-gold-dark); }
+	.feedback-box { margin-top: 1.5rem; padding: 1rem; border-radius: 4px; font-weight: 600; }
+	.feedback-box.success { background-color: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; color: #10b981; }
+	.feedback-box.error { background-color: rgba(220, 38, 38, 0.1); border-left: 4px solid #dc2626; color: #fca5a5; }
+	.next-level-container { margin-top: 2rem; text-align: right; }
+	.action-link { display: inline-block; background-color: var(--color-gold); color: var(--color-bg-workspace); padding: 0.75rem 1.5rem; text-decoration: none; font-family: var(--font-title); font-weight: 700; border-radius: 4px; transition: background-color 0.2s; }
+	.action-link:hover { background-color: var(--color-gold-dark); }
+	.hidden { display: none !important; }
+</style>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-4');
+		const feedback = document.getElementById('quiz-feedback-4');
+		const nextLink = document.getElementById('next-level-link-4');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				const i1 = (document.getElementById('input1') as HTMLInputElement).value.replace(/\s+/g, '');
+				let i2 = (document.getElementById('input2') as HTMLInputElement).value.replace(/\s+/g, '');
+				const i3 = (document.getElementById('input3') as HTMLInputElement).value.replace(/\s+/g, '');
+				
+				// Optional semicolon inclusion normalization since it's added outside the input field logically
+				if(!i2.endsWith(';')) i2 += ';';
+
+				const c2_1 = "total_operaciones++;";
+				const c2_2 = "total_operaciones=total_operaciones+1;";
+
+				if (i1 === "do" && (i2 === c2_1 || i2 === c2_2) && i3 === "while(comando!=-1);") {
+					if(feedback) {
+						feedback.textContent = "¡Condición de Parada Funcional! El bucle está blindado por el marcador centinela, y la retención del contador se asegura en memoria de manera correcta.";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>Fallo Estructural de Bucle:</strong> La estructura es 'do' abierta con llave. La acumulación se efectúa con 'total_operaciones++;'. La evaluación final es estrictamente 'while(comando != -1);'.";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

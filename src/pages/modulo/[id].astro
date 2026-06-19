@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lessons } from '../../data/lessonsData';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({
+    params: { id: lesson.id },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const nextId = parseInt(lesson.id) + 1;
+const hasNext = nextId <= lessons.length;
+---
+
+<BaseLayout title={lesson.title}>
+  <div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen w-full max-w-7xl mx-auto border-x border-amber-400/20">
+    
+    {/* PANEL IZQUIERDO: EXPLICACIÓN DE PIZARRA */}
+    <div class="bg-[#FAF5EB] text-slate-900 p-8 lg:p-12 overflow-y-auto flex flex-col justify-between border-r border-amber-400/30">
+      <div>
+        <span class="text-xs font-bold tracking-widest text-amber-700 uppercase border-b-2 border-amber-500/40 pb-1">{lesson.subtitle}</span>
+        <h1 class="text-3xl font-serif tracking-wide text-slate-800 mt-4 mb-6">{lesson.title}</h1>
+        
+        <div class="prose prose-slate max-w-none text-justify leading-relaxed font-sans space-y-4">
+          <h3 class="text-lg font-serif text-amber-800 border-l-4 border-amber-600 pl-3">Apuntes de Pizarra:</h3>
+          <p class="whitespace-pre-line text-slate-700 font-medium text-base">{lesson.professorExplanation}</p>
+        </div>
+
+        <div class="mt-8 bg-amber-50/60 border border-amber-300/60 rounded p-5 shadow-sm">
+          <h4 class="text-sm font-serif font-bold text-amber-900 tracking-wide uppercase flex items-center gap-2">
+            ⚠️ El Rincón del Corrector (Evita el Suspenso):
+          </h4>
+          <p class="text-sm text-amber-950/80 font-sans mt-2 italic leading-relaxed">{lesson.correctorWarnings}</p>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-4 border-t border-amber-900/10 flex justify-between items-center text-xs text-slate-500 font-mono">
+        <span>C de Ingeniería - UCA</span>
+        <span>Módulo {lesson.id} / {lessons.length}</span>
+      </div>
+    </div>
+
+    {/* PANEL DERECHO: HOJA DE EXAMEN EN BLANCO */}
+    <div class="bg-[#1A2A3A] text-slate-100 p-8 lg:p-12 overflow-y-auto flex flex-col justify-between">
+      <div>
+        <h2 class="text-xl font-serif text-amber-400 mb-2">Simulador de Enunciado de Examen</h2>
+        
+        {/* PROMPT CONTAINER SWITCHER */}
+        <div class="bg-slate-800/60 border border-slate-700 rounded p-5 mb-6">
+          <p id="prompt-text" class="text-sm font-sans text-slate-200 leading-relaxed whitespace-pre-line" data-prompt-a={lesson.exercisePromptA} data-prompt-b={lesson.exercisePromptB}>
+            {lesson.exercisePromptA}
+          </p>
+        </div>
+
+        <label class="block text-xs font-mono tracking-wider text-slate-400 uppercase mb-2">
+          Tu Hoja de Examen (Escribe el código C completo a mano):
+        </label>
+        <textarea
+          id="code-workspace"
+          rows="14"
+          class="w-full bg-[#111C28] border border-slate-700 rounded p-4 font-mono text-sm text-emerald-400 focus:outline-none focus:border-amber-400/70 transition-colors shadow-inner resize-none placeholder-slate-600"
+          placeholder="// Escribe aquí las directivas de cabecera, funciones y lógica requeridas..."
+        ></textarea>
+
+        <button
+          id="btn-verify"
+          class="w-full mt-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-serif font-bold py-3 px-6 rounded transition-all tracking-wide shadow-md"
+        >
+          Verificar mi Código Escrito
+        </button>
+
+        {/* SELF-EVALUATION MODAL / PANEL DRAWER */}
+        <div id="solution-drawer" class="hidden mt-8 border-t-2 border-amber-400/40 pt-6 animate-fadeIn">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-lg font-serif text-amber-400">Modelo de Solución del Profesor:</h3>
+            <span class="text-xs bg-emerald-500/10 text-emerald-400 font-mono px-2 py-0.5 rounded border border-emerald-500/20">Autoevaluación Abierta</span>
+          </div>
+          
+          <pre class="bg-[#0D1620] border border-slate-800 rounded p-4 overflow-x-auto text-sm font-mono text-slate-300 shadow-md"><code id="solution-code" data-sol-a={lesson.canonicalSolutionA} data-sol-b={lesson.canonicalSolutionB}>{lesson.canonicalSolutionA}</code></pre>
+          
+          <p class="text-xs text-slate-400 italic mt-3 leading-relaxed bg-slate-800/40 p-3 rounded border border-slate-700/50">
+            * Compara tu código línea por línea con la solución de arriba. Verifica si has olvidado abrir/cerrar llaves `{}`, declarar variables, colocar los puntos y comas `;` correspondientes o el uso de operadores referenciales.
+          </p>
+        </div>
+      </div>
+
+      {/* FOOTER ACTIONS */}
+      <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <button
+          id="btn-alternate"
+          class="text-xs font-mono text-amber-400/80 hover:text-amber-400 underline tracking-wide uppercase transition-colors"
+        >
+          🔄 Generar Ejercicio Similar (Misma Dificultad)
+        </button>
+
+        {hasNext ? (
+          <a
+            href={`/modulo/${nextId}`}
+            class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/40 text-center font-serif px-6 py-2.5 rounded transition-all text-sm tracking-wide"
+          >
+            Siguiente Módulo &rarr;
+          </a>
+        ) : (
+          <a
+            href="/"
+            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-center font-serif px-6 py-2.5 rounded transition-all text-sm tracking-wide shadow"
+          >
+            🎉 Terminar Cuaderno de Estudio
+          </a>
+        )}
+      </div>
+
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // CLIENT INTERACTIVE RUNTIME
+  document.addEventListener('astro:page-load', () => {
+    const btnVerify = document.getElementById('btn-verify');
+    const btnAlternate = document.getElementById('btn-alternate');
+    const solutionDrawer = document.getElementById('solution-drawer');
+    const workspace = document.getElementById('code-workspace') as HTMLTextAreaElement;
+    const promptText = document.getElementById('prompt-text');
+    const solutionCode = document.getElementById('solution-code');
+
+    let currentMode = 'A';
+
+    btnVerify?.addEventListener('click', () => {
+      solutionDrawer?.classList.remove('hidden');
+      solutionDrawer?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    });
+
+    btnAlternate?.addEventListener('click', () => {
+      if (!promptText || !solutionCode || !workspace) return;
+      
+      // Toggle state variant
+      if (currentMode === 'A') {
+        currentMode = 'B';
+        promptText.textContent = promptText.getAttribute('data-prompt-b');
+        solutionCode.textContent = solutionCode.getAttribute('data-sol-b');
+        btnAlternate.textContent = '🔄 Volver al Ejercicio Principal (Variante A)';
+      } else {
+        currentMode = 'A';
+        promptText.textContent = promptText.getAttribute('data-prompt-a');
+        solutionCode.textContent = solutionCode.getAttribute('data-sol-a');
+        btnAlternate.textContent = '🔄 Generar Ejercicio Similar (Misma Dificultad)';
+      }
+
+      // Reset workspace area smoothly
+      workspace.value = '';
+      solutionDrawer?.classList.add('hidden');
+    });
+  });
+</script>
+
+<style>
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

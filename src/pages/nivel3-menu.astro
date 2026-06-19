@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 3 - Lección 3.1: Construcción de Menús Inquebrantables">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 3: Lección 3.1</h1>
+			<p class="subtitle">Construcción de Menús Inquebrantables</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 La Explicación de Pizarra</h2>
+			<p>
+				Cuando un ejercicio exige desplegar un sistema interactivo de opciones múltiples, la instrucción <code>switch(variable)</code> es la herramienta arquitectónica predilecta. Su funcionamiento sobre papel es análogo a un sistema de vías ferroviarias: evalúa la variable, y desvía la ejecución (el tren) exclusivamente hacia el carril (<code>case</code>) cuyo valor coincide.
+			</p>
+			<p>
+				Pero he aquí la peculiaridad de C: una vez que el flujo entra en la vía de un caso, no se detiene mágicamente al acabarse las instrucciones. Continuará su recorrido, arrollando las instrucciones de todos los casos de abajo, a menos que coloquemos físicamente un muro de hormigón que obligue al tren a salir del bloque <code>switch</code>.
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ El Rincón del Corrector</h2>
+			<p>
+				Este "muro de hormigón" es la instrucción <code>break;</code>. El efecto avalancha generado por su omisión, comúnmente llamado <i>fall-through</i>, es el destructor número uno de arquitecturas de menús en los exámenes de C de la UCA. Si a usted se le olvida escribir el <code>break;</code> al final del <code>case 1:</code>, el programa ejecutará instantáneamente las acciones del <code>case 2:</code>, el <code>case 3:</code> y el <code>default:</code> de forma simultánea. Esto garantiza un cero en el rubro de Estructuras Selectivas.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>El Desafío Guiado</h1>
+			<p class="subtitle">Construcción de Sintaxis Manuscrita</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="interactive-quiz" id="challenge-3">
+			<p class="quiz-instruction">Modele un bloque de menú funcional. Redacte la etiqueta obligatoria para el caso donde la opción vale 2, y aplique el muro de clausura vital para evitar la avalancha hacia el default.</p>
+			
+			<div class="quiz-code-block">
+int selector = 2;<br>
+<br>
+switch (selector) &#123;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;case 1:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Inicializando modulo...\\n");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/* Inserte etiqueta para el caso del numero 2 */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input1" class="code-input" style="width: 150px;" placeholder="etiqueta caso 2"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Extrayendo datos de la DB...\\n");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/* Coloque el muro para prevenir la avalancha de ejecucion */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="input2" class="code-input" style="width: 120px;" placeholder="corte de flujo"><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;default:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf("Operacion ilegal.\\n");<br>
+&#125;
+			</div>
+
+			<button class="verify-btn" id="verify-btn-3">Evaluar Integridad de Vías</button>
+
+			<div id="quiz-feedback-3" class="feedback-box hidden"></div>
+			
+			<div class="next-level-container hidden" id="next-level-link-3">
+				<a href="/nivel4-bucles" class="action-link">Arquitectura Segura. Avanzar a la Lección 4.1 ➔</a>
+			</div>
+		</article>
+	</section>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const btn = document.getElementById('verify-btn-3');
+		const feedback = document.getElementById('quiz-feedback-3');
+		const nextLink = document.getElementById('next-level-link-3');
+
+		if(btn) {
+			btn.addEventListener('click', () => {
+				let ans1 = (document.getElementById('input1') as HTMLInputElement).value.toLowerCase().replace(/\s+/g, '');
+				let ans2 = (document.getElementById('input2') as HTMLInputElement).value.toLowerCase().replace(/\s+/g, '');
+				
+				if(!ans2.endsWith(';')) ans2 += ';'; // normalize semicolon
+
+				const validCase = /case2:/;
+				const validBreak = /break;/;
+
+				let isCorrect = validCase.test(ans1) && validBreak.test(ans2);
+
+				if (isCorrect) {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✓ Evaluación Superada:</strong> El etiquetado del caso es correcto y el muro de contención (break) protegerá el código de corrupciones por avalancha lateral.";
+						feedback.className = "feedback-box success";
+					}
+					if(nextLink) nextLink.classList.remove('hidden');
+				} else {
+					if(feedback) {
+						feedback.innerHTML = "<strong>✗ Brecha Arquitectónica:</strong> Verifique sus componentes. La sintaxis de caso exige ser <code>case 2:</code> (incluyendo los dos puntos). La orden de ruptura es estricta y unívoca: <code>break;</code>.";
+						feedback.className = "feedback-box error";
+					}
+				}
+			});
+		}
+	});
+</script>

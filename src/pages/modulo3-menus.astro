@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Módulo 3 - Menús Estructurados">
+	<section class="panel-left">
+		<header class="section-header">
+			<h1>Módulo 3</h1>
+			<p class="subtitle">Menús Estructurados y Control de Barreras</p>
+			<div class="divider"></div>
+		</header>
+
+		<article class="academic-block">
+			<h2>👨‍🏫 Explicación de Pizarra</h2>
+			<p>
+				Diseñar la interfaz principal de la aplicación exige dirigir el flujo de ejecución con autoridad. La estructura <code>switch</code> es el enrutador estándar. Permite saltar directamente al bloque de código de la opción elegida sin evaluar largas cadenas de <code>if-else</code>.
+			</p>
+			<p>
+				Sin embargo, en el diseño en papel, debe conceptualizar el <code>switch</code> como un tobogán. Si la ejecución "cae" en el <code>case 1:</code>, continuará resbalando invariablemente hacia las instrucciones del <code>case 2:</code> y subsiguientes, ejecutando toda la lógica del sistema indiscriminadamente. 
+			</p>
+		</article>
+
+		<article class="academic-block">
+			<h2>⚠️ Criterio de Evaluación UCA</h2>
+			<p>
+				Para construir una barrera física que detenga este deslizamiento catastrófico (*fall-through*), es **obligatorio** clausurar cada caso con la sentencia <code>break;</code>.
+				El tribunal es implacable: un menú sin *breaks* equivale a no comprender el control de flujo y es calificado con <strong>Cero absoluto</strong> en el ejercicio.
+			</p>
+		</article>
+	</section>
+
+	<section class="panel-right">
+		<header class="section-header">
+			<h1>Simulador de Escritura Libre</h1>
+			<p class="subtitle" id="exercise-prompt">Ejercicio A: Estructure un menú switch para la variable 'opcion'. Redacte el código para 'case 1:' (que imprima "Iniciar"), 'case 2:' (que imprima "Cargar") y proteja la salida con los bloqueos estructurales correctos. Añada el bloque por defecto.</p>
+			<div class="divider"></div>
+		</header>
+
+		<div class="simulation-workspace">
+			<textarea class="code-textarea" placeholder="// Manuscrito de estructura selectiva..."></textarea>
+		</div>
+
+		<button class="verify-btn" id="verify-btn">Verificar Código</button>
+	</section>
+
+	<!-- DRAWER MODAL -->
+	<div class="drawer-overlay" id="drawer-overlay"></div>
+	<div class="solution-drawer" id="solution-drawer">
+		<div class="drawer-content">
+			<div class="drawer-header">
+				<h2>Evaluación del Profesor</h2>
+			</div>
+			
+			<p>Compare su esqueleto de flujo con el Modelo Canónico. Evalúe la correcta disposición de las etiquetas y barreras.</p>
+			
+			<div class="canonical-solution" id="solution-code">
+switch(opcion) &#123;
+    case 1:
+        printf("Iniciar\\n");
+        break; /* Barrera obligatoria */
+        
+    case 2:
+        printf("Cargar\\n");
+        break; /* Barrera obligatoria */
+        
+    default:
+        printf("Opcion invalida\\n");
+        break;
+&#125;
+			</div>
+
+			<div class="grader-comments" id="grader-comments">
+				<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Añadió los dos puntos (<code>:</code>) después de la declaración de cada caso?</li>
+					<li>¿Insertó imperativamente la orden <code>break;</code> en todos los bloques ejecutables?</li>
+					<li>¿Implementó la red de seguridad <code>default:</code> para comandos desconocidos?</li>
+				</ul>
+			</div>
+
+			<div class="drawer-actions">
+				<a href="/modulo4-bucles" class="btn-primary">Entendido, pasar al Siguiente Módulo</a>
+				<button class="btn-secondary" id="variant-btn">Necesito practicar más: Generar Ejercicio Similar</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	document.addEventListener('astro:page-load', () => {
+		const verifyBtn = document.getElementById('verify-btn');
+		const overlay = document.getElementById('drawer-overlay');
+		const drawer = document.getElementById('solution-drawer');
+		const variantBtn = document.getElementById('variant-btn');
+		const promptEl = document.getElementById('exercise-prompt');
+		const solutionCode = document.getElementById('solution-code');
+		const graderComments = document.getElementById('grader-comments');
+
+		const openDrawer = () => {
+			if(overlay) overlay.classList.add('open');
+			if(drawer) drawer.classList.add('open');
+		};
+
+		const closeDrawer = () => {
+			if(overlay) overlay.classList.remove('open');
+			if(drawer) drawer.classList.remove('open');
+		};
+
+		if(verifyBtn) verifyBtn.addEventListener('click', openDrawer);
+		if(overlay) overlay.addEventListener('click', closeDrawer);
+
+		let variantState = false;
+		if(variantBtn) {
+			variantBtn.addEventListener('click', () => {
+				closeDrawer();
+				variantState = !variantState;
+				if(promptEl && solutionCode && graderComments) {
+					if(variantState) {
+						promptEl.textContent = "Ejercicio B: Construya un switch que reciba una variable 'char direccion'. Gestione los casos 'w' (Arriba), 's' (Abajo), y bloquee las colisiones con break.";
+						solutionCode.textContent = `switch(direccion) {
+    case 'w':
+        printf("Arriba\\n");
+        break;
+        
+    case 's':
+        printf("Abajo\\n");
+        break;
+        
+    default:
+        printf("Comando desconocido\\n");
+        break;
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Colocó los literales de carácter entre comillas simples (ej. <code>'w'</code>)?</li>
+					<li>¿Cerró todos los caminos con la barrera de contención <code>break;</code>?</li>
+				</ul>`;
+					} else {
+						promptEl.textContent = "Ejercicio A: Estructure un menú switch para la variable 'opcion'. Redacte el código para 'case 1:' (que imprima \"Iniciar\"), 'case 2:' (que imprima \"Cargar\") y proteja la salida con los bloqueos estructurales correctos. Añada el bloque por defecto.";
+						solutionCode.textContent = `switch(opcion) {
+    case 1:
+        printf("Iniciar\\n");
+        break; /* Barrera obligatoria */
+        
+    case 2:
+        printf("Cargar\\n");
+        break; /* Barrera obligatoria */
+        
+    default:
+        printf("Opcion invalida\\n");
+        break;
+}`;
+						graderComments.innerHTML = `<h3>Rubrica de Corrección:</h3>
+				<ul>
+					<li>¿Añadió los dos puntos (<code>:</code>) después de la declaración de cada caso?</li>
+					<li>¿Insertó imperativamente la orden <code>break;</code> en todos los bloques ejecutables?</li>
+					<li>¿Implementó la red de seguridad <code>default:</code> para comandos desconocidos?</li>
+				</ul>`;
+					}
+				}
+				const textarea = document.querySelector('.code-textarea') as HTMLTextAreaElement;
+				if(textarea) textarea.value = ""; 
+			});
+		}
+	});
+</script>
